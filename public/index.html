@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.style=localStorage.getItem('lbd-style')||'tea'}catch(e){document.documentElement.dataset.style='tea'}</script>
+<script>document.documentElement.dataset.style='tea'</script>
 <style>
-/* Three looks share one page, chosen in settings (html[data-style]): "tea" = soft hand-drawn (default: warm colours, plain type, little doodles), "classic" = the original notebook town, "apple" = clean glass system look. The base rules below are the original notebook styles; each look is a scoped layer on top. */
+/* Layout idea: a hand-drawn notebook town. Paper background, ink outlines, sticker-like cards; each district has its own colour. The "tea" layer near the end adds softer lines and little doodles on top of the original notebook styles. */
 :root{
   --paper:#FBF4E6; --paper-2:#F3E7CF; --card:#FFFDF8; --ink:#3F3024; --ink-2:#7A6552; --ink-3:#A8957F;
   --lu:#B9854F; --dan:#F2B632; --blush:#F2A28F;
@@ -28,55 +28,6 @@
   --shadow:3px 4px 0 var(--ink);
   --ease:cubic-bezier(.25,.8,.25,1); --spring:cubic-bezier(.2,.9,.3,1.15);
   color-scheme: light;
-}
-html[data-style="apple"]{
-  --paper:#F5F5F7; --paper-2:#E8E8ED; --card:#FFFFFF; --ink:#1D1D1F; --ink-2:#6E6E73; --ink-3:#AEAEB2;
-  --sep:rgba(60,60,67,.13); --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.08); --glass:rgba(250,250,252,.72);
-  --accent:#0071E3; --accent-soft:rgba(0,113,227,.1);
-  --lu:#B9854F; --dan:#FFB800; --blush:#F2A28F;
-  --cinema:#5E5CE6; --cinema-soft:#EEEDFD;
-  --canteen:#F56300; --canteen-soft:#FFF0E4;
-  --travel:#13998A; --travel-soft:#E2F5F1;
-  --want:#8E8E93;
-  --invest:#B7791F; --invest-soft:#FBF3DE;
-  --up:#E0352B; --down:#248A3D; --danger:#E0352B;
-  --sea:#DCEBF4; --land:#FBFBFD; --land-line:#C7C7CC; --visited:#C9EEDD;
-  --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Hiragino Sans GB','Noto Sans SC','Helvetica Neue','Microsoft YaHei',sans-serif;
-  --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Noto Sans SC','Helvetica Neue','Microsoft YaHei',sans-serif;
-  --font-hand:-apple-system,BlinkMacSystemFont,'SF Pro Rounded','SF Pro Display','PingFang SC','Noto Sans SC',sans-serif;
-  --r:20px;
-  --r-sm:12px;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
-  --shadow-lift:0 2px 6px rgba(0,0,0,.06),0 18px 40px rgba(0,0,0,.12);
-  --ease:cubic-bezier(.25,.8,.25,1);
-  --spring:cubic-bezier(.2,.9,.3,1.15);
-  color-scheme: light;
-}
-@media (prefers-color-scheme:dark){
-  html[data-style="apple"]:not([data-theme="light"]){
-    --paper:#000000; --paper-2:#2C2C2E; --card:#1C1C1E; --ink:#F5F5F7; --ink-2:#A1A1A6; --ink-3:#636366;
-    --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.16); --glass:rgba(22,22,24,.72);
-    --accent:#2997FF; --accent-soft:rgba(41,151,255,.16);
-    --cinema:#7D7AFF; --cinema-soft:#24233D; --canteen:#FF8A3D; --canteen-soft:#3A2416;
-    --travel:#3CC8B4; --travel-soft:#132E29; --invest:#E0A43A; --invest-soft:#30260F;
-    --up:#FF453A; --down:#30D158; --danger:#FF453A;
-    --sea:#0D1820; --land:#2A2A2D; --land-line:#4A4A4E; --visited:#1D4A3D;
-    --shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.5);
-    --shadow-lift:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.6);
-    color-scheme: dark;
-  }
-}
-html[data-style="apple"][data-theme="dark"]{
-  --paper:#000000; --paper-2:#2C2C2E; --card:#1C1C1E; --ink:#F5F5F7; --ink-2:#A1A1A6; --ink-3:#636366;
-  --sep:rgba(84,84,88,.55); --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.16); --glass:rgba(22,22,24,.72);
-  --accent:#2997FF; --accent-soft:rgba(41,151,255,.16);
-  --cinema:#7D7AFF; --cinema-soft:#24233D; --canteen:#FF8A3D; --canteen-soft:#3A2416;
-  --travel:#3CC8B4; --travel-soft:#132E29; --invest:#E0A43A; --invest-soft:#30260F;
-  --up:#FF453A; --down:#30D158; --danger:#FF453A;
-  --sea:#0D1820; --land:#2A2A2D; --land-line:#4A4A4E; --visited:#1D4A3D;
-  --shadow:0 0 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.5);
-  --shadow-lift:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.6);
-  color-scheme: dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -584,255 +535,6 @@ body.can-edit .settings-av .btns.edit-only{display:flex !important}
 .gpop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .gpop .pop-strip{margin-right:0}
 
-/* =====================================================================
-   Look "apple": clean glass system look (scoped)
-   ===================================================================== */
-html[data-style="apple"] body{background:var(--paper);background-image:none;font-size:16px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-html[data-style="apple"] h1,html[data-style="apple"] h2,html[data-style="apple"] h3{font-weight:700;letter-spacing:-.022em;line-height:1.12}
-html[data-style="apple"] .num{font-family:var(--font-hand);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-html[data-style="apple"] :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:10px}
-html[data-style="apple"] ::selection{background:var(--accent-soft)}
-html[data-style="apple"] .topbar{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep)}
-html[data-style="apple"] .topbar-in{padding:8px 22px;min-height:56px}
-html[data-style="apple"] .brand-mascots > *{margin-right:-10px}
-html[data-style="apple"] .brand-name{font-weight:600;font-size:19px;letter-spacing:-.02em;margin-left:14px}
-html[data-style="apple"] .nav{gap:2px;background:var(--fill-2);padding:3px;border-radius:999px}
-html[data-style="apple"] .nav a{border:0;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background .25s var(--ease),color .25s var(--ease)}
-html[data-style="apple"] .nav a:hover{border:0;color:var(--ink);background:var(--fill)}
-html[data-style="apple"] .nav a[aria-current="page"],html[data-style="apple"] .nav a[data-d][aria-current="page"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px var(--sep);border:0}
-html[data-style="apple"] .gear{border:0;background:var(--fill);width:36px;height:36px;color:var(--ink-2);transition:background .2s,transform .4s var(--spring)}
-html[data-style="apple"] .gear:hover{background:var(--fill);color:var(--ink);transform:rotate(45deg)}
-html[data-style="apple"] main{padding:28px 22px 72px}
-html[data-style="apple"] .banner{border:0;border-radius:14px;background:var(--accent-soft);color:var(--ink);padding:12px 16px}
-html[data-style="apple"] .btn{border:0;border-radius:999px;padding:9px 18px;background:var(--fill);color:var(--accent);font-weight:600;font-size:15px;box-shadow:none;transition:transform .2s var(--spring),background .2s,filter .2s,opacity .2s}
-html[data-style="apple"] .btn:hover{transform:none;box-shadow:none;filter:brightness(.97)}
-html[data-style="apple"] .btn:active{transform:scale(.96);box-shadow:none}
-html[data-style="apple"] .btn.primary{background:var(--accent);color:#fff}
-html[data-style="apple"] .btn.cinema{background:var(--cinema);color:#fff}
-html[data-style="apple"] .btn.canteen{background:var(--canteen);color:#fff}
-html[data-style="apple"] .btn.travel{background:var(--travel);color:#fff}
-html[data-style="apple"] .btn.invest{background:var(--invest);color:#fff}
-html[data-style="apple"] .btn.primary:hover,html[data-style="apple"] .btn.cinema:hover,html[data-style="apple"] .btn.canteen:hover,html[data-style="apple"] .btn.travel:hover,html[data-style="apple"] .btn.invest:hover{filter:brightness(1.08)}
-html[data-style="apple"] .btn.ghost{background:transparent;color:var(--accent);border:0}
-html[data-style="apple"] .btn.ghost:hover{background:var(--fill-2);transform:none}
-html[data-style="apple"] .btn.danger{background:transparent;color:var(--danger);box-shadow:none;border:0}
-html[data-style="apple"] .btn.danger:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
-html[data-style="apple"] .btn.small{padding:5px 12px;font-size:13px;box-shadow:none;border:0}
-html[data-style="apple"] .card{border:0;border-radius:var(--r);box-shadow:var(--shadow);background:var(--card)}
-html[data-style="apple"] .chip{border:0;background:var(--fill-2);color:var(--ink-2);padding:2px 10px;font-size:12.5px;font-weight:500}
-html[data-style="apple"] .chip.cinema{background:var(--cinema-soft);color:var(--cinema)}
-html[data-style="apple"] .chip.canteen{background:var(--canteen-soft);color:var(--canteen)}
-html[data-style="apple"] .chip.travel{background:var(--travel-soft);color:var(--travel)}
-html[data-style="apple"] .chip.invest{background:var(--invest-soft);color:var(--invest)}
-html[data-style="apple"] .chip.want{border:1px dashed var(--ink-3);background:transparent;color:var(--ink-2)}
-html[data-style="apple"] .chip.again{background:color-mix(in srgb,var(--up) 12%,transparent);color:var(--up)}
-html[data-style="apple"] .muted{color:var(--ink-2)}
-html[data-style="apple"] .dcard-top .icon,html[data-style="apple"] .district-head .icon{border-radius:23%;padding:7px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.08);background:linear-gradient(160deg,color-mix(in srgb,var(--tile,var(--fill)) 35%,var(--card)),var(--tile,var(--fill)))}
-html[data-style="apple"] .dcard.cinema .icon,html[data-style="apple"] .d-cinema .icon{--tile:var(--cinema-soft)}
-html[data-style="apple"] .dcard.canteen .icon,html[data-style="apple"] .d-canteen .icon{--tile:var(--canteen-soft)}
-html[data-style="apple"] .dcard.travel .icon,html[data-style="apple"] .d-travel .icon{--tile:var(--travel-soft)}
-html[data-style="apple"] .dcard.invest .icon,html[data-style="apple"] .d-invest .icon{--tile:var(--invest-soft)}
-html[data-style="apple"] .district-head{gap:16px;margin:8px 0 22px}
-html[data-style="apple"] .district-head h1{font-size:clamp(30px,4.2vw,40px);font-weight:700}
-html[data-style="apple"] .district-head p{font-size:15px;margin-top:4px}
-html[data-style="apple"] .toolbar{gap:10px;margin-bottom:20px}
-html[data-style="apple"] .tabs{border:0;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
-html[data-style="apple"] .tabs button{border:0;border-radius:8px;padding:5px 14px;font-size:13.5px;font-weight:500;color:var(--ink);transition:background .25s var(--ease),box-shadow .25s}
-html[data-style="apple"] .tabs button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
-html[data-style="apple"] .search,html[data-style="apple"] select.sel{border:0;background:var(--fill);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--ink)}
-html[data-style="apple"] .search{padding-left:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:11px 50%}
-html[data-style="apple"] .search:focus,html[data-style="apple"] select.sel:focus{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
-html[data-style="apple"] .empty{color:var(--ink-2)}
-html[data-style="apple"] .empty h3{font-size:21px;font-weight:600}
-html[data-style="apple"] .hero{border:0;border-radius:28px;box-shadow:var(--shadow);padding:34px 38px;margin-bottom:28px;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--dan) 22%,transparent),transparent 55%),radial-gradient(90% 120% at 0% 100%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),var(--card)}
-html[data-style="apple"] .hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.03em;margin-bottom:10px}
-html[data-style="apple"] .hero .motto{font-size:18px;line-height:1.5;color:var(--ink-2)}
-html[data-style="apple"] .days{border:0;background:var(--fill-2);border-radius:16px;padding:10px 18px;font-size:15px;color:var(--ink-2);gap:10px}
-html[data-style="apple"] .days b{font-family:var(--font-display);font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--ink);background:linear-gradient(135deg,#FF9F0A,#FF375F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html[data-style="apple"] .bubble{border:0;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.1);font-weight:600;font-size:15px;padding:6px 14px;border-radius:18px}
-html[data-style="apple"] .bubble::after{border:0;background:var(--card);box-shadow:none;bottom:-5px;width:12px;height:12px}
-html[data-style="apple"] .hero-art .town{opacity:.92}
-html[data-style="apple"] .districts{gap:18px;margin-bottom:30px}
-html[data-style="apple"] .dcard{padding:20px 20px 16px;transition:transform .35s var(--spring),box-shadow .35s var(--ease)}
-html[data-style="apple"] .dcard:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--shadow-lift)}
-html[data-style="apple"] .dcard.cinema,html[data-style="apple"] .dcard.canteen,html[data-style="apple"] .dcard.travel,html[data-style="apple"] .dcard.invest{background:var(--card)}
-html[data-style="apple"] .dcard h2{font-size:21px;font-weight:600}
-html[data-style="apple"] .dcard .stat{color:var(--ink-2);font-size:14px}
-html[data-style="apple"] .dcard .stat b{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-html[data-style="apple"] .dcard.cinema .stat b{color:var(--cinema)}
-html[data-style="apple"] .dcard.canteen .stat b{color:var(--canteen)}
-html[data-style="apple"] .dcard.travel .stat b{color:var(--travel)}
-html[data-style="apple"] .dcard.invest .stat b{color:var(--invest)}
-html[data-style="apple"] .dcard .latest{border-top:.5px solid var(--sep);font-size:13px;padding-top:10px}
-html[data-style="apple"] .soon-note{border:0;background:var(--fill-2);border-radius:12px;font-size:13px;margin:-12px 0 32px}
-html[data-style="apple"] .section-title h2{font-size:24px;font-weight:700}
-html[data-style="apple"] .feed{gap:0;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-html[data-style="apple"] .feed > .empty{background:transparent}
-html[data-style="apple"] .feed-item{border:0;border-radius:0;background:transparent;padding:12px 16px;border-bottom:.5px solid var(--sep);transition:background .15s}
-html[data-style="apple"] .feed-item:last-child{border-bottom:0}
-html[data-style="apple"] .feed-item:hover{background:var(--fill-2)}
-html[data-style="apple"] .feed-thumb{border:0;border-radius:12px;background:var(--fill-2)}
-html[data-style="apple"] .feed-title{font-weight:600}
-html[data-style="apple"] .feed-date{font-family:var(--font-body);font-size:13px}
-html[data-style="apple"] .poster-grid{gap:24px 18px}
-html[data-style="apple"] .poster{border:0;border-radius:14px;box-shadow:var(--shadow);transition:transform .35s var(--spring),box-shadow .35s var(--ease)}
-html[data-style="apple"] .poster-card:hover .poster{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-lift)}
-html[data-style="apple"] .poster-ph .pt{font-weight:700;font-size:20px;color:#1D1D1F;letter-spacing:-.02em}
-html[data-style="apple"] .poster-meta .t{font-weight:600}
-html[data-style="apple"] .who-dot{border:0;font-family:var(--font-body);font-weight:600;font-size:10.5px}
-html[data-style="apple"] .who-dot.lu{background:#E9CBA7;color:#5B3A1E}
-html[data-style="apple"] .who-dot.dan{background:#FFE89A;color:#6B5200}
-html[data-style="apple"] .diff-badge{border:0;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:600}
-html[data-style="apple"] .stars-bg svg path{fill:var(--fill);stroke:none}
-html[data-style="apple"] .stars-fg svg path{fill:#FFB800;stroke:none}
-html[data-style="apple"] .star-val{font-family:var(--font-body);font-size:15px;font-weight:600}
-html[data-style="apple"] .meal-grid,html[data-style="apple"] .trip-grid{gap:20px}
-html[data-style="apple"] .meal-card,html[data-style="apple"] .trip-card,html[data-style="apple"] .inv-card{transition:transform .35s var(--spring),box-shadow .35s var(--ease)}
-html[data-style="apple"] .meal-card:hover,html[data-style="apple"] .trip-card:hover,html[data-style="apple"] .inv-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
-html[data-style="apple"] .meal-photo,html[data-style="apple"] .trip-cover{border-bottom:0}
-html[data-style="apple"] .meal-photo .count,html[data-style="apple"] .trip-cover .count{border:0;background:rgba(0,0,0,.45);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;padding:1px 8px}
-html[data-style="apple"] .meal-body{padding:14px 16px 16px}
-html[data-style="apple"] .meal-body .t{font-weight:600}
-html[data-style="apple"] .price{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
-html[data-style="apple"] .travel-stats{gap:10px}
-html[data-style="apple"] .tstat{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:10px 16px;color:var(--ink-2);font-size:13px}
-html[data-style="apple"] .tstat b{font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--ink);letter-spacing:-.02em;margin-right:5px}
-html[data-style="apple"] .trip-body h3{font-size:20px;font-weight:600}
-html[data-style="apple"] .inv-tile{padding:18px 20px}
-html[data-style="apple"] .inv-cur{font-family:var(--font-display);font-weight:700;font-size:17px}
-html[data-style="apple"] .inv-grid b,html[data-style="apple"] .inv-nums b{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em}
-html[data-style="apple"] .inv-name{font-weight:600}
-html[data-style="apple"] .inv-nums{border-top:.5px solid var(--sep)}
-html[data-style="apple"] .price-quick{border:0;background:var(--fill-2);border-radius:14px}
-html[data-style="apple"] .price-quick input{border:0;background:var(--card);border-radius:10px}
-html[data-style="apple"] .tx-table th{border-bottom:.5px solid var(--sep);font-weight:600}
-html[data-style="apple"] .tx-table td{border-bottom:.5px solid var(--sep)}
-html[data-style="apple"] .tx-kind{border:0;font-weight:600}
-html[data-style="apple"] .tx-kind.buy{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up)}
-html[data-style="apple"] .tx-kind.sell{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down)}
-html[data-style="apple"] .tx-kind.div{background:var(--invest-soft);color:var(--invest)}
-html[data-style="apple"] .tx-row input,html[data-style="apple"] .tx-row select{border:0;background:var(--fill)}
-html[data-style="apple"] .tx-preview{background:var(--fill-2)}
-html[data-style="apple"] .geomap{border:0;border-radius:var(--r);box-shadow:var(--shadow)}
-html[data-style="apple"] .geomap.flat{box-shadow:inset 0 0 0 .5px var(--sep);border:0}
-html[data-style="apple"] .map-svg{background-image:none}
-html[data-style="apple"] .land path.country.sg{fill:var(--land)}
-html[data-style="apple"] .prov path.visited{fill:var(--travel);fill-opacity:.35}
-html[data-style="apple"] .labels text{stroke:var(--card)}
-html[data-style="apple"] .labels .lbl-st circle{fill:var(--card)}
-html[data-style="apple"] .pin-photo .ph-ring{fill:var(--card)}
-html[data-style="apple"] g.pin circle{fill:#fff}
-html[data-style="apple"] g.pin path{stroke:rgba(0,0,0,.35);stroke-width:1}
-html[data-style="apple"] g.pin .pin-lbl{stroke:var(--card);font-weight:600}
-html[data-style="apple"] .routes path{stroke:var(--ink-2)}
-html[data-style="apple"] g.pick path{fill:var(--accent);stroke:#fff}
-html[data-style="apple"] .map-ctrl button,html[data-style="apple"] .map-views button{border:0;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--ink)}
-html[data-style="apple"] .map-ctrl button{border-radius:10px}
-html[data-style="apple"] .map-views button{font-weight:500}
-html[data-style="apple"] .map-views button:hover{background:var(--card)}
-html[data-style="apple"] .map-legend,html[data-style="apple"] .map-attr,html[data-style="apple"] .map-hint{border:0;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 4px rgba(0,0,0,.1);color:var(--ink-2)}
-html[data-style="apple"] .map-legend i{border:0}
-html[data-style="apple"] .map-nudge{background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html[data-style="apple"] .map-pop{border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:var(--card)}
-html[data-style="apple"] .map-pop .x{color:var(--ink-2)}
-html[data-style="apple"] .backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .25s var(--ease)}
-html[data-style="apple"] .modal{border:0;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.28);background:var(--card);animation:sheetIn .42s var(--spring)}
-html[data-style="apple"] .modal-head{border-bottom:.5px solid var(--sep);padding:16px 22px}
-html[data-style="apple"] .modal-head h2{font-size:19px;font-weight:600}
-html[data-style="apple"] .modal-x{border:0;background:var(--fill);color:var(--ink-2);width:30px;height:30px;font-size:17px}
-html[data-style="apple"] .modal-body{padding:20px 22px 24px}
-html[data-style="apple"] .modal-foot{padding:0 22px 22px}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes sheetIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-html[data-style="apple"] .field > label,html[data-style="apple"] .flabel{font-weight:600;font-size:13px;color:var(--ink-2)}
-html[data-style="apple"] .field input[type=text],html[data-style="apple"] .field input[type=date],html[data-style="apple"] .field input[type=number],html[data-style="apple"] .field input[type=url],html[data-style="apple"] .field textarea,html[data-style="apple"] .field select,html[data-style="apple"] .dual input,html[data-style="apple"] .dual textarea,html[data-style="apple"] .lp input{border:0;background:var(--fill);border-radius:10px;padding:10px 12px;color:var(--ink);transition:box-shadow .2s}
-html[data-style="apple"] .field input:focus,html[data-style="apple"] .field textarea:focus,html[data-style="apple"] .field select:focus,html[data-style="apple"] .dual input:focus,html[data-style="apple"] .dual textarea:focus,html[data-style="apple"] .lp input:focus,html[data-style="apple"] .tx-row input:focus,html[data-style="apple"] .tx-row select:focus,html[data-style="apple"] .price-quick input:focus{outline:none;box-shadow:0 0 0 3px var(--accent-soft),inset 0 0 0 1px var(--accent)}
-html[data-style="apple"] .err{color:var(--danger)}
-html[data-style="apple"] .seg{border:0;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
-html[data-style="apple"] .seg span{border:0;border-radius:8px;padding:5px 14px;font-size:14px;font-weight:500;transition:background .25s var(--ease)}
-html[data-style="apple"] .seg input:checked + span{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-html[data-style="apple"] .seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:-2px}
-html[data-style="apple"] .suggest button{border:0;background:var(--fill-2);color:var(--ink-2);padding:3px 11px}
-html[data-style="apple"] .suggest button.on{border:0;background:var(--accent);color:#fff}
-html[data-style="apple"] .dual-col{border:0;background:var(--fill-2);border-radius:16px}
-html[data-style="apple"] .dual-col.lu,html[data-style="apple"] .dual-col.dan{background:var(--fill-2)}
-html[data-style="apple"] .dual-head{font-family:var(--font-body);font-weight:600;font-size:15px}
-html[data-style="apple"] .check input{accent-color:var(--accent)}
-html[data-style="apple"] fieldset.box{border:0;background:var(--fill-2);border-radius:16px}
-html[data-style="apple"] fieldset.box legend{float:left;width:100%;padding:0 0 4px;font-size:13px;color:var(--ink-2);font-weight:600}
-html[data-style="apple"] .ph,html[data-style="apple"] .ph-add{border-radius:14px}
-html[data-style="apple"] .ph{border:0}
-html[data-style="apple"] .ph .rm,html[data-style="apple"] .ph .cover{border:0;background:rgba(0,0,0,.5);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-html[data-style="apple"] .ph.first::after{background:rgba(0,0,0,.5)}
-html[data-style="apple"] .ph-add{border:1.5px dashed var(--ink-3);color:var(--accent)}
-html[data-style="apple"] .ph-add:hover{background:var(--accent-soft)}
-html[data-style="apple"] .lp-results{border:0;box-shadow:0 10px 30px rgba(0,0,0,.16);border-radius:14px}
-html[data-style="apple"] .lp-results button{border-bottom:.5px solid var(--sep)}
-html[data-style="apple"] .lp-results button:hover,html[data-style="apple"] .lp-results button:focus{background:var(--accent-soft)}
-html[data-style="apple"] .lp-status{background:var(--fill-2)}
-html[data-style="apple"] .detail-poster{border:0;border-radius:16px;box-shadow:var(--shadow-lift)}
-html[data-style="apple"] .detail-info h3{font-size:28px;font-weight:700}
-html[data-style="apple"] .say-head .nm{font-family:var(--font-body);font-weight:600;font-size:16px}
-html[data-style="apple"] .say-bubble{border:0;border-radius:18px;background:var(--fill-2);padding:10px 14px}
-html[data-style="apple"] .say-col.lu .say-bubble,html[data-style="apple"] .say-col.dan .say-bubble{background:var(--fill-2)}
-html[data-style="apple"] .say-col.dan .say-bubble{background:var(--accent);color:#fff}
-html[data-style="apple"] .gallery-main{border:0;border-radius:16px}
-html[data-style="apple"] .gallery-thumbs button,html[data-style="apple"] .photo-grid button,html[data-style="apple"] .place-photos > *,html[data-style="apple"] .pop-strip button{border:0;border-radius:10px}
-html[data-style="apple"] .gallery-thumbs button[aria-current="true"]{outline:2.5px solid var(--accent)}
-html[data-style="apple"] .place-item{border:0;background:var(--fill-2);border-radius:14px;padding:10px 14px}
-html[data-style="apple"] .place-num{border:0;font-weight:600}
-html[data-style="apple"] .subhead{font-family:var(--font-display);font-weight:700;font-size:18px;margin:22px 0 10px}
-html[data-style="apple"] .lightbox{background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);animation:fadeIn .25s var(--ease)}
-html[data-style="apple"] .lightbox img{border:0;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-html[data-style="apple"] .lightbox button{border:0;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html[data-style="apple"] .lightbox .lc{font-family:var(--font-body);font-size:14px;opacity:.8}
-html[data-style="apple"] .roulette .slot{border:0;border-radius:20px;box-shadow:var(--shadow);font-family:var(--font-display);font-weight:700;letter-spacing:-.02em}
-html[data-style="apple"] .toast{background:rgba(30,30,32,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:10px 20px;font-weight:500;animation:pop .45s var(--spring)}
-html[data-style="apple"] .toast.err{background:rgba(224,53,43,.9)}
-@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-html[data-style="apple"] footer{border-top:.5px solid var(--sep);font-size:12px}
-html[data-style="apple"] .settings-av .one{border:0;background:var(--fill-2);border-radius:16px}
-html[data-style="apple"] .avatar-img.photo{border:0;background:var(--card);box-shadow:0 0 0 .5px var(--sep)}
-html[data-style="apple"] .cut-box canvas,html[data-style="apple"] .cut-box img{border:0;border-radius:14px;box-shadow:inset 0 0 0 .5px var(--sep)}
-html[data-style="apple"] .cut-ctrl input[type=range]{accent-color:var(--accent)}
-html[data-style="apple"] .checker{background:conic-gradient(var(--fill) 25%,transparent 0 50%,var(--fill) 0 75%,transparent 0) 0 0/18px 18px}
-html[data-style="apple"] #view > *{animation:rise .5s var(--ease) both}
-html[data-style="apple"] #view > *:nth-child(2){animation-delay:.04s}
-html[data-style="apple"] #view > *:nth-child(3){animation-delay:.08s}
-html[data-style="apple"] #view > *:nth-child(4){animation-delay:.12s}
-html[data-style="apple"] #view > *:nth-child(n+5){animation-delay:.16s}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (max-width:1000px){
-html[data-style="apple"] .nav a{padding:6px 10px;font-size:13.5px}
-}
-@media (max-width:760px){
-html[data-style="apple"] .topbar-in{padding:6px 16px;min-height:52px}
-html[data-style="apple"] .bottom-nav{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:6px 4px calc(4px + env(safe-area-inset-bottom))}
-html[data-style="apple"] .bottom-nav a{font-family:var(--font-body);font-weight:500;font-size:10.5px;color:var(--ink-2);gap:2px;transition:color .2s}
-html[data-style="apple"] .bottom-nav a[aria-current="page"]{background:transparent;color:var(--accent)}
-html[data-style="apple"] .bottom-nav .bn-ic{opacity:.55;transition:opacity .2s,transform .35s var(--spring)}
-html[data-style="apple"] .bottom-nav a[aria-current="page"] .bn-ic{opacity:1;transform:scale(1.1)}
-html[data-style="apple"] main{padding:18px 16px 110px}
-html[data-style="apple"] .hero{padding:24px 22px;border-radius:24px}
-html[data-style="apple"] .backdrop{align-items:flex-end;padding:0}
-html[data-style="apple"] .modal,html[data-style="apple"] .modal.wide{border-radius:22px 22px 0 0;margin:0;max-height:94vh;overflow-y:auto;animation:sheetUp .45s var(--spring)}
-html[data-style="apple"] .modal-head{position:sticky;top:0;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:2}
-html[data-style="apple"] .modal-head::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:5px;border-radius:3px;background:var(--ink-3);opacity:.5;transform:translateX(-50%)}
-html[data-style="apple"] .modal-foot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-html[data-style="apple"] .tx-row{border:0;background:var(--fill-2);border-radius:14px}
-html[data-style="apple"] .tstat{padding:6px 12px;border-radius:14px}
-html[data-style="apple"] .tstat b{font-size:20px}
-}
-@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
-html[data-style="apple"] .gpin .gp-std{filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
-html[data-style="apple"] .gpin .gp-photo{border:2.5px solid #fff;background:var(--card);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-html[data-style="apple"] .gpin .gp-photo::after{border-top-color:#fff}
-html[data-style="apple"] .gpin .gp-photo b{border:0;background:var(--accent);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-html[data-style="apple"] .gpin .gp-lbl{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font-weight:600;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-html[data-style="apple"] .gpop{color:#1D1D1F}
-html[data-style="apple"] svg g[filter]{filter:none}
-@media (prefers-color-scheme:dark){html[data-style="apple"]:not([data-theme="light"]) .tabs button[aria-pressed="true"]{background:#636366}}
-
 /* Wallet: stacked passes for meals and trips (shared structure; look per style below) */
 .wallet{position:relative;--peek:72px;--h:212px;height:calc(var(--peek) * (var(--n) - 1) + var(--h));transition:height .55s var(--spring);margin-bottom:8px}
 .pass{position:absolute;left:0;right:0;top:0;height:var(--h);border-radius:20px;overflow:hidden;transform:translateY(calc(var(--i) * var(--peek)));transition:transform .6s var(--spring),opacity .4s var(--ease),box-shadow .3s;display:flex;flex-direction:column;padding:14px 18px 16px;will-change:transform}
@@ -869,7 +571,6 @@ html[data-style="apple"] svg g[filter]{filter:none}
 .pass:has(.pass-bg) .stars-bg svg path,html[data-style="apple"] .pass .stars-bg svg path{fill:rgba(255,255,255,.35);stroke:none}
 .pass:has(.pass-bg) .stars-fg svg path,html[data-style="apple"] .pass .stars-fg svg path{fill:#fff;stroke:none}
 .pass:has(.pass-bg) .pass-open,html[data-style="apple"] .pass-open{border:0;border-radius:999px;padding:6px 14px;font:600 13px var(--font-body);color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html[data-style="apple"] .wallet.open .pass.sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.25)}
 
 /* paper ticket stubs: the hand-drawn styles */
 html:not([data-style="apple"]) .pass:not(:has(.pass-bg)){color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 -1px 0 rgba(63,48,36,.06),3px 4px 0 var(--sticker,var(--ink))}
@@ -899,9 +600,6 @@ html:not([data-style="apple"]) .wallet.open .pass.sel{transform:rotate(-.8deg)}
 .wb-deck i.meal-out{background:var(--canteen-soft)}.wb-deck i.meal-home{background:#FCEFC4}.wb-deck i.trip{background:var(--travel-soft)}
 .wallet-btn:hover:not(:disabled) .wb-deck i:nth-child(1){transform:translateY(-4px) rotate(-8deg)}
 .wallet-btn:hover:not(:disabled) .wb-deck i:nth-child(2){transform:translateY(-2px) rotate(4deg)}
-html[data-style="apple"] .wallet-btn{border:0;border-radius:999px;background:var(--fill);box-shadow:none;font:600 14px var(--font-body);padding:6px 14px 6px 10px}
-html[data-style="apple"] .wb-deck i{border:0;box-shadow:0 1px 2px rgba(0,0,0,.2);background:linear-gradient(135deg,var(--c1,#9CA3AF),var(--c2,#6B7280))}
-html[data-style="apple"] .wb-deck i.meal-out{--c1:#FF8A3D;--c2:#F5365C}html[data-style="apple"] .wb-deck i.meal-home{--c1:#FFC93C;--c2:#FF8A3D}html[data-style="apple"] .wb-deck i.trip{--c1:#2EC4B6;--c2:#2563EB}
 @media (max-width:760px){.wallet-btn{margin-left:0}}
 
 /* the wallet layer: passes fly out of the button */
@@ -940,7 +638,6 @@ html[data-style="apple"] .wb-deck i.meal-out{--c1:#FF8A3D;--c2:#F5365C}html[data
 .wm-places li::before{content:counter(wp);flex:none;width:22px;height:22px;border-radius:50%;background:var(--travel);color:#fff;border:1.6px solid #FFFDF8;display:grid;place-items:center;font-size:12px}
 .wm-places small{opacity:.75}
 .wm-empty{opacity:.8;text-align:center;padding:10px}
-html[data-style="apple"] .wm-bub{border:0;border-radius:18px}
 
 /* =====================================================================
    Look "tea": soft hand-drawn (scoped; default)
@@ -2893,7 +2590,6 @@ function openSettings() {
       ${window.LBD_AUTH ? LBD_AUTH.html() : ''}
       <div class="field"><label for="st-since">在一起的日子</label><input id="st-since" type="date" value="${esc(S.meta?.since || '')}"><div class="hint">首页会显示「噜和蛋在一起的第几天」。</div></div>
       <div class="field edit-only"><span class="flabel">城门上的字</span><div><button class="btn small edit-only" type="button" data-act="edit-hero">✎ 改大标题、标语和气泡</button></div></div>
-      <div class="field"><span class="flabel">画风</span><div><div class="tabs" id="st-look" style="display:inline-flex" role="group" aria-label="画风">${Object.entries(LOOKS).map(([k, v]) => `<button type="button" data-look="${k}" aria-pressed="${document.documentElement.dataset.style === k}">${v}</button>`).join('')}</div></div><div class="hint">${canEdit() ? '点一下马上换，噜和蛋看到的会一起变。' : '只在你这台设备上换着看看。'}</div></div>
       <div class="field"><span class="flabel">头像</span><div class="settings-av">${['lu', 'dan'].map(w => `<div class="one">${avatar(w, 72)}<span>${WHO[w]}</span>
         <div class="btns edit-only">${S.assets ? `<label class="btn small" for="st-up-${w}">上传新头像</label><input id="st-up-${w}" class="visually-hidden" type="file" accept="image/*" data-who="${w}">` : ''}
           ${S.meta?.['avatar_' + w] && S.assets ? `<button class="btn small" type="button" data-recut="${w}">给现在的头像去背景</button>` : ''}
@@ -2908,13 +2604,6 @@ function openSettings() {
   root.addEventListener('change', e => { const f = e.target.files?.[0]; if (f && e.target.dataset.who) { openCutout(f, e.target.dataset.who); e.target.value = ''; } });
   S.assets?.list?.().then(r => { const u = r.usage; if (u) $('#st-usage', root).textContent = `照片存储：已用 ${(u.bytes / 1048576).toFixed(1)} MB / ${(u.maxBytes / 1048576).toFixed(0)} MB，共 ${u.files} 个文件。`; }).catch(() => {});
   root.addEventListener('click', async e => {
-    const lk = e.target.closest('[data-look]');
-    if (lk) {
-      const k = lk.dataset.look; $$('#st-look button', root).forEach(b => b.setAttribute('aria-pressed', b === lk));
-      if (canEdit()) { try { localStorage.removeItem('lbd-style-own'); } catch {} document.documentElement.dataset.style = k; try { await saveMeta({ style: k }); } catch (err) { handleWriteError(err); } }
-      else { try { localStorage.setItem('lbd-style-own', k); } catch {} }
-      applyLook(); return;
-    }
     const rc = e.target.closest('[data-recut]');
     if (rc) {
       const w = rc.dataset.recut; rc.disabled = true;
@@ -3099,13 +2788,7 @@ function tripMore(t) {
   if (places.length) rows.push(`<ol class="wm-places">${places.map(p => `<li><span>${esc(p.name || '')}</span>${p.loc?.city || p.loc?.country ? `<small>${esc(p.loc.city || p.loc.country)}</small>` : ''}</li>`).join('')}</ol>`);
   return rows.join('');
 }
-const LOOKS = { tea: '手绘清新', classic: '原版涂鸦', apple: '简约玻璃' };
-function applyLook() {
-  let own = ''; try { own = localStorage.getItem('lbd-style-own') || ''; } catch {}
-  const st = LOOKS[own] ? own : (LOOKS[S.meta?.style] ? S.meta.style : 'tea');
-  if (document.documentElement.dataset.style !== st) document.documentElement.dataset.style = st;
-  try { localStorage.setItem('lbd-style', st); } catch {}
-}
+function applyLook() { document.documentElement.dataset.style = 'tea'; }
 function viewSeg(id, cur) {
   return `<div class="tabs view-seg" id="${id}" role="group" aria-label="显示方式"><button type="button" data-v="cards" aria-pressed="${cur !== 'wallet'}">网格</button><button type="button" data-v="wallet" aria-pressed="${cur === 'wallet'}">钱包</button></div>`;
 }

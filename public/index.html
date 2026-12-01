@@ -6,9 +6,10 @@
 <title>噜包蛋之城</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.style='tea'</script>
 <style>
-/* Layout idea: a hand-drawn notebook town. Paper background, ink outlines, sticker-like cards with offset shadows; each district has its own color. */
+/* Layout idea: a hand-drawn notebook town. Paper background, ink outlines, sticker-like cards; each district has its own colour. The "tea" layer near the end adds softer lines and little doodles on top of the original notebook styles. */
 :root{
   --paper:#FBF4E6; --paper-2:#F3E7CF; --card:#FFFDF8; --ink:#3F3024; --ink-2:#7A6552; --ink-3:#A8957F;
   --lu:#B9854F; --dan:#F2B632; --blush:#F2A28F;
@@ -25,6 +26,7 @@
   --r:18px 22px 16px 24px / 22px 16px 24px 18px;
   --r-sm:10px 13px 9px 14px / 13px 9px 14px 10px;
   --shadow:3px 4px 0 var(--ink);
+  --ease:cubic-bezier(.25,.8,.25,1); --spring:cubic-bezier(.2,.9,.3,1.15);
   color-scheme: light;
 }
 *{box-sizing:border-box}
@@ -532,6 +534,189 @@ body.can-edit .settings-av .btns.edit-only{display:flex !important}
 .gpop h4{margin:0 0 2px;font-size:15px}
 .gpop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .gpop .pop-strip{margin-right:0}
+
+/* Wallet: stacked passes for meals and trips (shared structure; look per style below) */
+.wallet{position:relative;--peek:72px;--h:212px;height:calc(var(--peek) * (var(--n) - 1) + var(--h));transition:height .55s var(--spring);margin-bottom:8px}
+.pass{position:absolute;left:0;right:0;top:0;height:var(--h);border-radius:20px;overflow:hidden;transform:translateY(calc(var(--i) * var(--peek)));transition:transform .6s var(--spring),opacity .4s var(--ease),box-shadow .3s;display:flex;flex-direction:column;padding:14px 18px 16px;will-change:transform}
+.pass-bg{position:absolute;inset:0;z-index:0}
+.pass-bg img{width:100%;height:100%;object-fit:cover}
+.pass-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.08) 38%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.65) 100%)}
+.pass > *:not(.pass-bg){position:relative;z-index:1}
+.pass-hit{position:absolute !important;inset:0;z-index:2 !important;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.pass-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.01em}
+.pass-title{font-family:var(--font-display);font-size:21px;font-weight:700;line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pass-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:13px}
+.pass-foot .big{font-family:var(--font-display);font-size:24px;font-weight:700;display:block;line-height:1.1}
+.pass-open{position:relative;z-index:3 !important;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+.pass.sel .pass-open{opacity:1;transform:none;pointer-events:auto}
+.pass.sel > .pass-foot{z-index:3 !important;pointer-events:none}
+.wallet:not(.open) .pass:hover{transform:translateY(calc(var(--i) * var(--peek) - 8px))}
+.wallet.open .pass{transform:translateY(calc(var(--h) + 22px + var(--j) * 9px)) scale(calc(1 - (var(--j) + 1) * .025));opacity:calc(1 - var(--j) * .18)}
+.wallet.open .pass.sel{transform:none;opacity:1}
+.wallet.open{clip-path:inset(-30px -30px 0 -30px)}
+.pass > *{transition:opacity .3s}
+.wallet.open .pass:not(.sel) > *:not(.pass-hit){opacity:0}
+.wallet-wrap{max-width:560px}
+@media (max-width:760px){.wallet{--peek:66px;--h:196px}}
+
+/* glossy cards: always for photo passes, and for every pass in the Apple style */
+.pass:has(.pass-bg),html[data-style="apple"] .pass{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 -2px 10px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.14);border:0}
+.pass.meal-out{--c1:#FF8A3D;--c2:#F5365C}
+.pass.meal-home{--c1:#FFC93C;--c2:#FF8A3D}
+.pass.trip{--c1:#2EC4B6;--c2:#2563EB}
+.pass.want{--c1:#9CA3AF;--c2:#6B7280}
+.pass:has(.pass-bg) .pass-head,html[data-style="apple"] .pass-head{opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pass:has(.pass-bg) .pass-title,html[data-style="apple"] .pass-title{text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pass:has(.pass-bg) .pass-foot,html[data-style="apple"] .pass-foot{text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.pass:has(.pass-bg) .stars-bg svg path,html[data-style="apple"] .pass .stars-bg svg path{fill:rgba(255,255,255,.35);stroke:none}
+.pass:has(.pass-bg) .stars-fg svg path,html[data-style="apple"] .pass .stars-fg svg path{fill:#fff;stroke:none}
+.pass:has(.pass-bg) .pass-open,html[data-style="apple"] .pass-open{border:0;border-radius:999px;padding:6px 14px;font:600 13px var(--font-body);color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* paper ticket stubs: the hand-drawn styles */
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg)){color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 -1px 0 rgba(63,48,36,.06),3px 4px 0 var(--sticker,var(--ink))}
+html:not([data-style="apple"]) .pass.meal-out:not(:has(.pass-bg)){background:var(--canteen-soft)}
+html:not([data-style="apple"]) .pass.meal-home:not(:has(.pass-bg)){background:#FCEFC4}
+html:not([data-style="apple"]) .pass.trip:not(:has(.pass-bg)){background:var(--travel-soft)}
+html:not([data-style="apple"]) .pass.want:not(:has(.pass-bg)){background:var(--paper-2)}
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg)) .pass-head{color:var(--ink-2)}
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg)) .pass-foot{border-top:2px dashed rgba(63,48,36,.3);padding-top:10px}
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg))::before,html:not([data-style="apple"]) .pass:not(:has(.pass-bg))::after{content:"";position:absolute;bottom:52px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);z-index:1}
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg))::before{left:-11px}
+html:not([data-style="apple"]) .pass:not(:has(.pass-bg))::after{right:-11px}
+html:not([data-style="apple"]) .pass-open{border:2px solid var(--ink);border-radius:var(--r-sm);padding:4px 12px;font:600 13px var(--font-body);color:var(--ink);background:var(--card);box-shadow:2px 2px 0 var(--sticker,var(--ink))}
+html:not([data-style="apple"]) .pass:has(.pass-bg) .pass-open{border:0;box-shadow:none}
+html:not([data-style="apple"]) .pass:has(.pass-bg){border:2px solid var(--ink);border-radius:var(--r)}
+html:not([data-style="apple"]) .wallet.open .pass.sel{transform:rotate(-.8deg)}
+
+/* wallet button (lives in the toolbar, takes almost no room) */
+.wallet-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border:2px solid var(--ink);border-radius:var(--r-sm);background:var(--card);box-shadow:2px 3px 0 var(--sticker,var(--ink));cursor:pointer;font-family:var(--font-display);font-size:16px;color:var(--ink);transition:transform .2s var(--spring),box-shadow .2s}
+.wallet-btn:hover:not(:disabled){transform:translateY(-2px) rotate(-1deg)}
+.wallet-btn:active:not(:disabled){transform:scale(.96)}
+.wallet-btn:disabled{opacity:.45;cursor:default}
+.wallet-btn .wb-n{color:var(--ink-2);font-size:15px}
+.wb-deck{position:relative;width:30px;height:24px;flex:none}
+.wb-deck i{position:absolute;left:0;right:0;height:14px;border:1.6px solid var(--ink);border-radius:4px;background:var(--paper-2);transition:transform .35s var(--spring)}
+.wb-deck i:nth-child(1){top:0}.wb-deck i:nth-child(2){top:5px}.wb-deck i:nth-child(3){top:10px}
+.wb-deck i.meal-out{background:var(--canteen-soft)}.wb-deck i.meal-home{background:#FCEFC4}.wb-deck i.trip{background:var(--travel-soft)}
+.wallet-btn:hover:not(:disabled) .wb-deck i:nth-child(1){transform:translateY(-4px) rotate(-8deg)}
+.wallet-btn:hover:not(:disabled) .wb-deck i:nth-child(2){transform:translateY(-2px) rotate(4deg)}
+@media (max-width:760px){.wallet-btn{margin-left:0}}
+
+/* the wallet layer: passes fly out of the button */
+.wallet-layer{position:fixed;inset:0;z-index:60;display:flex;justify-content:center}
+.wallet-layer.closing{z-index:45;pointer-events:none}
+.wl-bg{position:absolute;inset:0;background:rgba(48,36,26,.5);-webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%);opacity:0;transition:opacity .4s var(--ease)}
+.wallet-layer.in .wl-bg{opacity:1}
+.wl-panel{position:relative;width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;pointer-events:none}
+.wl-head{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 18px 8px;color:#FFFDF8;opacity:0;transform:translateY(-8px);transition:opacity .35s .15s,transform .45s .15s var(--spring)}
+.wallet-layer.in .wl-head{opacity:1;transform:none}
+.wallet-layer.closing .wl-head{transition-delay:0s}
+.wl-head > div{flex:1;min-width:0}
+.wl-head h2{font-size:26px;color:#FFFDF8;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.wl-head .tiny{opacity:.85}
+.wl-x{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,253,248,.8);background:rgba(255,253,248,.15);color:#FFFDF8;font-size:15px;cursor:pointer}
+.wl-x:hover{background:rgba(255,253,248,.3)}
+.wl-scroll{pointer-events:auto;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 18px calc(40px + env(safe-area-inset-bottom));scrollbar-width:none}
+.wl-scroll::-webkit-scrollbar{display:none}
+.wl-stage{position:relative}
+.wallet-layer .wallet-wrap{max-width:none}
+.wallet-layer .pass{transition:transform .62s var(--spring) var(--d,0ms),opacity .3s var(--ease) var(--d,0ms),box-shadow .3s}
+.wallet-layer.settled .pass{--d:0ms}
+.wallet-layer:not(.in) .pass{transform:translate(var(--fx,0),var(--fy,0)) scale(.12) rotate(-12deg) !important;opacity:0 !important}
+.wallet-layer .wallet.open .pass:not(.sel){transform:translateY(calc(var(--pile) + var(--j) * 9px)) scale(calc(1 - (5 - var(--j)) * .025));opacity:1;z-index:0}
+.wallet-layer .wallet.open .pass.sel{z-index:1;touch-action:none;cursor:grab}
+.wallet-layer .pass.dragging{transition:none !important;cursor:grabbing}
+.wl-more{position:absolute;left:4px;right:4px;overflow-y:auto;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+.wl-more.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.22s}
+.wl-more{display:flex;flex-direction:column;gap:10px;color:#FFFDF8;font-size:14.5px}
+.wm-row{display:flex;gap:10px}.wm-row b{flex:none;font-family:var(--font-display);font-weight:400;opacity:.8}
+.wm-say{display:flex;gap:8px;align-items:flex-start}
+.wm-bub{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:6px 12px;line-height:1.5}
+.wm-note{background:rgba(255,253,248,.14);border:1.6px dashed rgba(255,253,248,.55);border-radius:12px;padding:8px 12px;white-space:pre-wrap}
+.wm-places{margin:0;padding:0 0 0 2px;list-style:none;counter-reset:wp;display:flex;flex-direction:column;gap:6px}
+.wm-places li{counter-increment:wp;display:flex;align-items:baseline;gap:8px}
+.wm-places li::before{content:counter(wp);flex:none;width:22px;height:22px;border-radius:50%;background:var(--travel);color:#fff;border:1.6px solid #FFFDF8;display:grid;place-items:center;font-size:12px}
+.wm-places small{opacity:.75}
+.wm-empty{opacity:.8;text-align:center;padding:10px}
+
+/* =====================================================================
+   Look "tea": soft hand-drawn (scoped; default)
+   ===================================================================== */
+html[data-style="tea"] .topbar{border-bottom:2px solid var(--ink)}
+html[data-style="tea"] .nav a[aria-current="page"]{box-shadow:2px 3px 0 var(--sticker)}
+html[data-style="tea"] .btn{border:2px solid var(--ink);box-shadow:2px 3px 0 var(--sticker)}
+html[data-style="tea"] .btn:hover{box-shadow:3px 4px 0 var(--sticker)}
+html[data-style="tea"] .btn.small{box-shadow:1.5px 2px 0 var(--sticker)}
+html[data-style="tea"] .card{border:2px solid var(--ink)}
+html[data-style="tea"] .tabs{border:2px solid var(--ink)}
+html[data-style="tea"] .search{border:2px solid var(--ink)}
+html[data-style="tea"] select.sel{border:2px solid var(--ink)}
+html[data-style="tea"] .hero{border:2px solid var(--ink)}
+html[data-style="tea"] .days{border:2px solid var(--ink)}
+html[data-style="tea"] .poster{border:2px solid var(--ink)}
+html[data-style="tea"] .meal-photo{border-bottom:2px solid var(--ink)}
+html[data-style="tea"] .trip-cover{border-bottom:2px solid var(--ink)}
+html[data-style="tea"] .geomap{border:2px solid var(--ink)}
+html[data-style="tea"] .map-ctrl button{box-shadow:1.5px 2px 0 var(--sticker)}
+html[data-style="tea"] .map-views button{box-shadow:1.5px 2px 0 var(--sticker)}
+html[data-style="tea"] .map-pop{border:2px solid var(--ink);box-shadow:2px 3px 0 var(--sticker)}
+html[data-style="tea"] .modal{border:2px solid var(--ink);box-shadow:5px 6px 0 var(--sticker)}
+html[data-style="tea"] .lp-results{box-shadow:2px 3px 0 var(--sticker)}
+html[data-style="tea"] .detail-poster{border:2px solid var(--ink)}
+html[data-style="tea"] .gallery-main{border:2px solid var(--ink)}
+html[data-style="tea"] .roulette .slot{border:2px solid var(--ink)}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){
+html[data-style="tea"] .bottom-nav{border-top:2px solid var(--ink)}
+}
+html[data-style="tea"]{--sticker:rgba(63,48,36,.2);
+  --shadow:3px 4px 0 var(--sticker);
+  --paper:#FCF7EE;}
+html[data-style="tea"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%233F3024' stroke-opacity='.075' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 30 Q 41 38 48 39 Q 41 40 40 48 Q 39 40 32 39 Q 39 38 40 30Z'/%3E%3Cpath d='M190 52 C 183 47, 183 42, 187 41 C 189 40, 190 42, 190 43 C 191 41, 193 40, 195 41 C 198 43, 196 47, 190 52Z'/%3E%3Ccircle cx='120' cy='120' r='4'/%3E%3Cpath d='M60 170 q 6 -8 12 0 t 12 0 t 12 0'/%3E%3Cpath d='M210 190 v 10 M205 195 h 10'/%3E%3Cpath d='M150 230 Q 151 236 156 237 Q 151 238 150 244 Q 149 238 144 237 Q 149 236 150 230Z'/%3E%3Ccircle cx='230' cy='110' r='2.5'/%3E%3Cpath d='M20 220 c 4 -6 10 -6 12 0'/%3E%3C/g%3E%3C/svg%3E");background-size:260px 260px;line-height:1.7}
+html[data-style="tea"] .nav a{border:0;position:relative}
+html[data-style="tea"] .nav a:hover{border:0}
+html[data-style="tea"] .nav a[aria-current="page"],html[data-style="tea"] .nav a[data-d][aria-current="page"]{border:0;box-shadow:none;background:transparent}
+html[data-style="tea"] .nav a::after{content:"";position:absolute;inset:-3px -6px;background:var(--dc,var(--ink-3));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M14 30 C 4 18, 26 5, 62 4 S 118 10, 115 23 S 82 41, 50 40 S 4 32, 9 17 Q 13 9, 24 7' fill='none' stroke='%233F3024' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M14 30 C 4 18, 26 5, 62 4 S 118 10, 115 23 S 82 41, 50 40 S 4 32, 9 17 Q 13 9, 24 7' fill='none' stroke='%233F3024' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+html[data-style="tea"] .nav a:hover::after{opacity:.45;transform:none}
+html[data-style="tea"] .nav a[aria-current="page"]::after{opacity:1;transform:none}
+html[data-style="tea"] .nav a[data-d="home"]{--dc:#E9A21A}
+html[data-style="tea"] .nav a[data-d="cinema"]{--dc:var(--cinema)}
+html[data-style="tea"] .nav a[data-d="canteen"]{--dc:var(--canteen)}
+html[data-style="tea"] .nav a[data-d="travel"]{--dc:var(--travel)}
+html[data-style="tea"] .nav a[data-d="invest"]{--dc:var(--invest)}
+html[data-style="tea"] .btn{font-weight:500;transition:transform .15s,box-shadow .15s}
+html[data-style="tea"] .btn:hover{transform:rotate(-1.2deg) translateY(-1px)}
+html[data-style="tea"] .btn.primary{font-weight:600}
+html[data-style="tea"] .hero h1{position:relative;display:inline-block;padding-right:40px}
+html[data-style="tea"] .hero h1::after{content:"";position:absolute;right:0;top:-6px;width:36px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23F2B632' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 6 Q 15 15 22 16 Q 15 17 14 27 Q 13 17 6 16 Q 13 15 14 6Z' fill='%23FCEFC4'/%3E%3Cpath d='M30 22 Q 30.5 27 34 28 Q 30.5 29 30 34 Q 29.5 29 26 28 Q 29.5 27 30 22Z' fill='%23FCEFC4'/%3E%3Cpath d='M31 7 v4 M29 9 h4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:twinkle 2.8s ease-in-out infinite}
+html[data-style="tea"] .days b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 14 2, 22 2, 32 7 S 52 11, 64 6 S 84 2, 98 6' fill='none' stroke='%23F2B632' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left 92%/100% 9px no-repeat;padding:0 3px 4px}
+html[data-style="tea"] .section-title h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 14 2, 22 2, 32 7 S 52 11, 64 6 S 84 2, 98 6' fill='none' stroke='%23F2B632' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% 9px no-repeat;padding-bottom:7px}
+html[data-style="tea"] .district-head h1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 14 2, 22 2, 32 7 S 52 11, 64 6 S 84 2, 98 6' fill='none' stroke='%23F2B632' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% 10px no-repeat;padding-bottom:8px;display:inline-block}
+html[data-style="tea"] .dcard{position:relative}
+html[data-style="tea"] .dcard::after{content:"";position:absolute;right:14px;top:12px;width:42px;height:42px;background-repeat:no-repeat;background-size:contain;opacity:.95;transition:transform .35s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+html[data-style="tea"] .dcard.cinema::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%237C78C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8 Q 19 18 27 19 Q 19 20 18 31 Q 17 20 9 19 Q 17 18 18 8Z' fill='%23E6E4F8'/%3E%3Cpath d='M36 26 Q 36.6 32 41 33 Q 36.6 34 36 40 Q 35.4 34 31 33 Q 35.4 32 36 26Z'/%3E%3Ccircle cx='38' cy='12' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-style="tea"] .dcard.canteen::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg stroke='%23E2785A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 34 C 6 26, 5 17, 11 14 C 15 12, 17 15, 17 17 C 18 14, 21 12, 25 14 C 30 18, 26 27, 17 34Z' fill='%23FBE3D8'/%3E%3Cpath d='M36 22 C 31 18, 31 14, 34 13 C 36 12, 37 14, 37 15 C 38 13, 40 12, 41 14 C 43 16, 41 19, 36 22Z' fill='none'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-style="tea"] .dcard.travel::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%233F9B82' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16 L 43 7 L 34 28 L 29 21 Z' fill='%23D8EFE6'/%3E%3Cpath d='M29 21 L 43 7'/%3E%3Cpath d='M24 24 C 16 30, 10 26, 12 21 C 14 17, 8 18, 5 24' stroke-dasharray='2.5 4'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-style="tea"] .dcard.invest::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C98A12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 40 V 24'/%3E%3Cpath d='M24 26 C 22 17, 14 15, 9 17 C 11 24, 18 27, 24 26Z' fill='%23FBF0D2'/%3E%3Cpath d='M24 22 C 26 13, 34 11, 39 13 C 37 20, 30 23, 24 22Z' fill='%23FBF0D2'/%3E%3Cpath d='M16 41 h 16'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-style="tea"] .dcard:hover::after{transform:rotate(12deg) scale(1.15)}
+html[data-style="tea"] .dcard .latest{border-top:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M2 3 Q 50 1 100 3 T 198 3' fill='none' stroke='%233F3024' stroke-opacity='.3' stroke-width='2' stroke-dasharray='6 6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left top/100% 6px no-repeat;padding-top:10px}
+html[data-style="tea"] .district-head p,html[data-style="tea"] .hero .motto{color:var(--ink-2)}
+html[data-style="tea"] .bottom-nav a{position:relative}
+html[data-style="tea"] .bottom-nav a::after{content:"";position:absolute;inset:-1px 6px;background:var(--dc,var(--ink-3));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M14 30 C 4 18, 26 5, 62 4 S 118 10, 115 23 S 82 41, 50 40 S 4 32, 9 17 Q 13 9, 24 7' fill='none' stroke='%233F3024' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M14 30 C 4 18, 26 5, 62 4 S 118 10, 115 23 S 82 41, 50 40 S 4 32, 9 17 Q 13 9, 24 7' fill='none' stroke='%233F3024' stroke-width='1.8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:0;transform:scale(.85) rotate(-4deg);transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.4);pointer-events:none}
+html[data-style="tea"] .bottom-nav a[aria-current="page"]{background:transparent}
+html[data-style="tea"] .bottom-nav a[aria-current="page"]::after{opacity:1;transform:none}
+html[data-style="tea"] .bottom-nav a[data-d="home"]{--dc:#E9A21A}
+html[data-style="tea"] .bottom-nav a[data-d="cinema"]{--dc:var(--cinema)}
+html[data-style="tea"] .bottom-nav a[data-d="canteen"]{--dc:var(--canteen)}
+html[data-style="tea"] .bottom-nav a[data-d="travel"]{--dc:var(--travel)}
+html[data-style="tea"] .bottom-nav a[data-d="invest"]{--dc:var(--invest)}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(14deg) scale(1.12)}}
+@media (max-width:760px){
+html[data-style="tea"] .hero h1{padding-right:34px}
+html[data-style="tea"] .hero h1::after{width:28px;height:28px}
+html[data-style="tea"] .dcard::after{width:34px;height:34px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
@@ -706,7 +891,7 @@ const S = {
   ui: {
     cinema: { tab: 'done', q: '', year: '', sort: 'recent' },
     canteen: { tab: 'all', view: 'cards', q: '', sort: 'recent' },
-    travel: { tab: 'done' },
+    travel: { tab: 'done', view: 'cards' },
     invest: { tab: 'open', who: '', sort: 'recent' },
   },
   localUrls: {}, maps: {},
@@ -1440,6 +1625,7 @@ function route() { const h = location.hash.replace('#', ''); return ROUTES.inclu
 window.addEventListener('hashchange', () => { mountView(); window.scrollTo(0, 0); });
 
 function refresh() {
+  applyLook();
   document.body.classList.toggle('can-edit', canEdit());
   document.body.classList.toggle('no-admin', S.isAdmin === false);
   const b = $('#banner');
@@ -1533,7 +1719,7 @@ function miniRatings(it) {
 VIEW.cinema = {
   mount(v) {
     const u = S.ui.cinema;
-    v.innerHTML = `<div class="district-head">${iconCinema(72)}<div><h1>噜蛋影院</h1><p>一起看过的电影，和两个人各自的评价</p></div>
+    v.innerHTML = `<div class="district-head d-cinema">${iconCinema(72)}<div><h1>噜蛋影院</h1><p>一起看过的电影，和两个人各自的评价</p></div>
         <div class="head-actions"><button class="btn cinema edit-only" type="button" data-act="new-movie">＋ 记一部电影</button></div></div>
       <div class="toolbar">
         <div class="tabs" id="cin-tabs"><button type="button" data-tab="done">看过</button><button type="button" data-tab="want">想看</button></div>
@@ -1662,13 +1848,14 @@ const MEAL_COLORS = { home: '#F2B632', out: '#E2785A', want: '#E9E1D3' };
 VIEW.canteen = {
   mount(v) {
     const u = S.ui.canteen;
-    v.innerHTML = `<div class="district-head">${iconCanteen(72)}<div><h1>噜蛋食堂</h1><p>家里做的菜、外面吃的饭，连照片和价格一起记下</p></div>
+    v.innerHTML = `<div class="district-head d-canteen">${iconCanteen(72)}<div><h1>噜蛋食堂</h1><p>家里做的菜、外面吃的饭，连照片和价格一起记下</p></div>
         <div class="head-actions"><button class="btn" type="button" data-act="roulette">今天吃什么？</button><button class="btn canteen edit-only" type="button" data-act="new-meal">＋ 记一顿饭</button></div></div>
       <div id="can-top"></div>
       <div class="toolbar">
         <div class="tabs" id="can-tabs"><button type="button" data-tab="all">全部</button><button type="button" data-tab="home">自己做</button><button type="button" data-tab="out">出去吃</button><button type="button" data-tab="want">想吃</button></div>
         <input class="search" id="can-q" type="search" placeholder="搜菜名、店名、菜系、地区" value="${esc(u.q)}" aria-label="搜索">
         <select class="sel" id="can-sort" aria-label="排序"><option value="recent">最近</option><option value="rating">评分最高</option><option value="again">还想再吃优先</option><option value="price-">价格从高到低</option><option value="price+">价格从低到高</option></select>
+        ${walletBtnHTML('can-wallet')}
       </div>
       <div class="travel-stats" id="can-stats"></div>
       <div class="map-block"><div id="can-map"></div><div class="hint" style="margin-top:8px">每家店按位置钉在地图上，有照片的会显示成照片小圆图。点一下看这顿吃了什么，也可以一键跳到 Google 地图导航。下面的筛选和搜索会同时作用在地图上。</div></div>
@@ -1678,6 +1865,7 @@ VIEW.canteen = {
     $('#can-top').append($('#can-stats'), $('.map-block', v));
     this.map = makeMap($('#can-map'), { height: Math.min(520, Math.max(360, innerHeight * 0.55)), initial: 'pins', fallback: 'sg', views: [['pins', '所有的店'], ['sg', '新加坡'], ['asia', '亚洲'], ['world', '世界']], labelK: 1400, photoK: 250,
       legend: `<span><i style="background:${MEAL_COLORS.home}"></i>自己做</span><span><i style="background:${MEAL_COLORS.out}"></i>出去吃</span><span><i style="background:${MEAL_COLORS.want}"></i>想吃</span>` });
+    $('#can-wallet').addEventListener('click', e => openWallet(e.currentTarget, '噜蛋食堂 · 饭票夹'));
     $('#can-q').addEventListener('input', e => { u.q = e.target.value; this.update(); });
     $('#can-sort').addEventListener('change', e => { u.sort = e.target.value; this.update(); });
   },
@@ -1700,6 +1888,7 @@ VIEW.canteen = {
     $$('#can-tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === u.tab); b.textContent = `${names[b.dataset.tab]} ${counts[b.dataset.tab]}`; });
     const list = this.filtered();
     const el = $('#can-list');
+    setWalletBtn('#can-wallet', list.map(m => ({ ...mealPass(m), more: mealMore(m) })));
     const done = S.meals.filter(m => m.status !== 'want');
     $('#can-stats').innerHTML = `<div class="tstat"><b>${done.length}</b>顿饭</div><div class="tstat"><b>${new Set(done.filter(m => m.kind !== 'home').map(m => m.name)).size}</b>家店</div><div class="tstat"><b>${done.filter(m => m.kind === 'home').length}</b>次自己做</div><div class="tstat"><b>${S.meals.reduce((n, m) => n + (m.photos?.length || 0), 0)}</b>张照片</div><div class="tstat"><b>${S.meals.filter(m => m.status === 'want').length}</b>个想吃</div>`;
     {
@@ -1874,15 +2063,16 @@ function tripPinsRoutes(trips, { numbered = false } = {}) {
 }
 VIEW.travel = {
   mount(v) {
-    v.innerHTML = `<div class="district-head">${iconTravel(72)}<div><h1>噜蛋旅行社</h1><p>去过的地方钉在地图上，每个景点的照片都挂在它自己的位置</p></div>
+    v.innerHTML = `<div class="district-head d-travel">${iconTravel(72)}<div><h1>噜蛋旅行社</h1><p>去过的地方钉在地图上，每个景点的照片都挂在它自己的位置</p></div>
         <div class="head-actions"><button class="btn travel edit-only" type="button" data-act="new-trip">＋ 记一次旅行</button><button class="btn edit-only" type="button" data-act="new-trip" data-status="want">＋ 想去的地方</button></div></div>
       <div class="travel-stats" id="tr-stats"></div>
       <div class="map-block"><div id="tr-map"></div><div class="hint" style="margin-top:8px">放大到城市以后，有照片的景点会变成照片小圆图，虚线是每次旅行的游览顺序。点一下看这个景点的照片。</div></div>
-      <div class="toolbar"><div class="tabs" id="tr-tabs"><button type="button" data-tab="done">去过的</button><button type="button" data-tab="want">想去的</button></div></div>
+      <div class="toolbar"><div class="tabs" id="tr-tabs"><button type="button" data-tab="done">去过的</button><button type="button" data-tab="want">想去的</button></div>${walletBtnHTML('tr-wallet')}</div>
       <div id="tr-list"></div>`;
     this.map = makeMap($('#tr-map'), { height: Math.min(560, Math.max(380, innerHeight * 0.6)), initial: 'pins', fallback: 'asia', provinces: true, labelK: 40, photoK: 18, views: [['pins', '所有足迹'], ['sg', '新加坡'], ['eastasia', '东亚'], ['asia', '亚洲'], ['world', '世界']],
       legend: `<span><i style="background:var(--visited)"></i>去过的国家/省</span><span><i style="background:var(--travel)"></i>去过的地方</span><span><i style="background:#E9E1D3"></i>想去</span>` });
     $('#tr-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.ui.travel.tab = b.dataset.tab; this.update(); } });
+    $('#tr-wallet').addEventListener('click', e => openWallet(e.currentTarget, '噜蛋旅行社 · 车票夹'));
   },
   update() {
     const u = S.ui.travel;
@@ -1896,6 +2086,7 @@ VIEW.travel = {
     $$('#tr-tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === u.tab); b.textContent = (b.dataset.tab === 'done' ? '去过的 ' : '想去的 ') + (b.dataset.tab === 'done' ? done.length : want.length); });
     const list = (u.tab === 'want' ? want : done).slice().sort((a, b) => (b.start || '').localeCompare(a.start || '') || (b.createdAt || 0) - (a.createdAt || 0));
     const el = $('#tr-list');
+    setWalletBtn('#tr-wallet', list.map(t => ({ ...tripPass(t), more: tripMore(t) })));
     if (!list.length) {
       el.innerHTML = loadingOr('trips', u.tab === 'want'
         ? emptyState('还没有想去的地方', '把下一站先钉上去吧。', `<button class="btn travel edit-only" type="button" data-act="new-trip" data-status="want">＋ 想去的地方</button>`)
@@ -2097,7 +2288,7 @@ function investCardHTML() {
 VIEW.invest = {
   mount(v) {
     const u = S.ui.invest;
-    v.innerHTML = `<div class="district-head">${iconInvest(72)}<div><h1>噜蛋投资部</h1><p>每一笔买卖和当时的想法。只有噜和蛋看得到，游客看不到这里</p></div>
+    v.innerHTML = `<div class="district-head d-invest">${iconInvest(72)}<div><h1>噜蛋投资部</h1><p>每一笔买卖和当时的想法。只有噜和蛋看得到，游客看不到这里</p></div>
         <div class="head-actions"><button class="btn invest edit-only admin-only" type="button" data-act="new-inv">＋ 记一个投资</button></div></div>
       <div id="inv-lock"></div>
       <div id="inv-summary" class="inv-summary"></div>
@@ -2464,6 +2655,142 @@ async function exportAll() {
     if (S.downloads) { try { await S.downloads.save({ filename: fname, data: blob }); toast('导出好了'); } catch (e) { if (e?.code !== 'declined') toast('下载没成功，再点一次试试', 'err'); } }
     else toast('这里没法下载文件', 'err');
   } catch (e) { console.error(e); st.textContent = '打包失败了，刷新页面再试一次。'; }
+}
+
+/* ---------- wallet: Apple Wallet-style stacked passes ---------- */
+function mealPass(m) {
+  const want = m.status === 'want', home = m.kind === 'home';
+  const avg = avgStars(m);
+  return { id: m.id, act: 'open-meal', cls: want ? 'want' : (home ? 'meal-home' : 'meal-out'), photo: m.photos?.[0] || '',
+    kicker: [want ? '想吃' : (home ? '自己做' : '出去吃'), splitTags(m.cuisine)[0]].filter(Boolean).join(' · '), date: fmtDate(m.date),
+    title: m.name,
+    foot: `<div>${m.price && !want ? `<span class="big">${esc(fmtMoney(m.price, m.currency, m.priceType))}</span>` : ''}${esc(m.loc?.area || (home ? (m.chef === 'both' ? '一起掌勺' : m.chef ? WHO[m.chef] + '掌勺' : '') : ''))}</div><div style="display:flex;align-items:center;gap:10px">${avg ? starsHTML(avg, 14) : ''}` };
+}
+function tripPass(t) {
+  const want = t.status === 'want', places = t.places || [];
+  const countries = [...new Set(places.map(p => p.loc?.country).filter(Boolean))];
+  return { id: t.id, act: 'open-trip', cls: want ? 'want' : 'trip', photo: tripCover(t),
+    kicker: [want ? '想去' : '旅行', countries.slice(0, 3).join('、')].filter(Boolean).join(' · '), date: tripDates(t),
+    title: t.title,
+    foot: `<div><span class="big">${places.length} 站</span>${esc(places.slice(0, 3).map(p => p.name).join(' → '))}${places.length > 3 ? ' …' : ''}</div><div style="display:flex;align-items:center;gap:10px">${tripRefs(t).length ? `<span>${tripRefs(t).length} 张照片</span>` : ''}` };
+}
+function walletHTML(items) {
+  if (!items.length) return '';
+  return `<div class="wallet-wrap"><div class="wallet" style="--n:${items.length}">${items.map((it, i) => `<div class="pass ${it.cls}" style="--i:${i}">
+      ${it.photo ? `<div class="pass-bg">${imgTag(it.photo, '')}</div>` : ''}
+      <button type="button" class="pass-hit" aria-expanded="false" aria-label="${esc(it.title)}"></button>
+      <div class="pass-head"><span>${esc(it.kicker)}</span><span class="num">${esc(it.date)}</span></div>
+      <div class="pass-title">${esc(it.title)}</div>
+      <div class="pass-foot">${it.foot}<button type="button" class="pass-open" data-act="${it.act}" data-id="${esc(it.id)}" tabindex="-1">查看详情</button></div></div>
+    </div>`).join('')}</div></div>`;
+}
+/* Wallet: a small deck button in the canteen and travel toolbars. Tapping it lifts a stack of passes out of the button;
+   tapping a pass brings it to the top and drops the rest into a pile at the bottom (drag the card down, or tap the pile, to put it back). */
+function walletBtnHTML(id) {
+  return `<button type="button" class="wallet-btn" id="${id}" aria-haspopup="dialog" disabled><span class="wb-deck" aria-hidden="true"><i></i><i></i><i></i></span><span class="wb-t">钱包</span><span class="wb-n num">0</span></button>`;
+}
+function setWalletBtn(sel, passes) {
+  const b = $(sel); if (!b) return;
+  b._passes = passes; b.disabled = !passes.length; $('.wb-n', b).textContent = passes.length;
+  $$('.wb-deck i', b).forEach((i, k) => { i.className = passes[k] ? passes[k].cls : ''; });
+}
+let walletLayer = null;
+function walletAim(L, btn) {
+  const w = $('.wallet', L), wr = w.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  const h = parseFloat(getComputedStyle(w).getPropertyValue('--h')) || 200;
+  w.style.setProperty('--fx', (br.left + br.width / 2 - (wr.left + wr.width / 2)) + 'px');
+  w.style.setProperty('--fy', (br.top + br.height / 2 - (wr.top + h / 2)) + 'px');
+}
+function openWallet(btn, title) {
+  const items = btn._passes || []; if (!items.length || walletLayer) return;
+  const L = document.createElement('div');
+  L.className = 'wallet-layer'; L.setAttribute('role', 'dialog'); L.setAttribute('aria-modal', 'true'); L.setAttribute('aria-label', title);
+  L.innerHTML = `<div class="wl-bg" data-wclose></div><div class="wl-panel">
+    <div class="wl-head"><div><h2>${esc(title)}</h2><span class="tiny">${items.length} 张 · 点一张抽出来，往下拖放回去</span></div><button type="button" class="wl-x" data-wclose aria-label="收起钱包">✕</button></div>
+    <div class="wl-scroll"><div class="wl-stage">${walletHTML(items)}<div class="wl-more" aria-live="polite"></div></div></div></div>`;
+  document.body.appendChild(L); document.body.classList.add('modal-open');
+  walletLayer = { L, btn, items };
+  $$('.pass', L).forEach((p, i) => p.style.setProperty('--d', Math.min(i, 10) * 45 + 'ms'));
+  walletAim(L, btn);
+  L.addEventListener('click', walletClick);
+  L.addEventListener('pointerdown', walletDragStart);
+  requestAnimationFrame(() => requestAnimationFrame(() => L.classList.add('in')));
+  L._settle = setTimeout(() => L.classList.add('settled'), 1000);
+  $('.wl-x', L).focus({ preventScroll: true });
+}
+function closeWallet(fast) {
+  if (!walletLayer) return; const { L, btn } = walletLayer; walletLayer = null;
+  clearTimeout(L._settle); selectPass(null, L);
+  const n = $$('.pass', L).length;
+  $$('.pass', L).forEach((p, i) => p.style.setProperty('--d', Math.min(n - 1 - i, 8) * 30 + 'ms'));
+  L.classList.remove('settled'); L.classList.add('closing');
+  walletAim(L, btn); L.classList.remove('in');
+  document.body.classList.remove('modal-open');
+  setTimeout(() => L.remove(), fast ? 380 : 700);
+  if (!fast) btn.focus({ preventScroll: true });
+}
+function selectPass(p, L = walletLayer?.L) {
+  if (!L) return;
+  const w = $('.wallet', L), sc = $('.wl-scroll', L), more = $('.wl-more', L), passes = $$('.pass', w);
+  const cur = $('.pass.sel', w);
+  passes.forEach(x => { x.classList.remove('sel'); $('.pass-hit', x).setAttribute('aria-expanded', 'false'); $('.pass-open', x).tabIndex = -1; });
+  if (!p || p === cur) { w.classList.remove('open'); w.style.height = ''; more.classList.remove('on'); return; }
+  let j = 0; passes.forEach(x => { if (x !== p) x.style.setProperty('--j', Math.min(j++, 5)); });
+  const edge = Math.min(passes.length - 1, 5) * 9 + 40;
+  const pile = Math.max(p.offsetHeight + 120, sc.clientHeight - 30 - edge);
+  w.style.setProperty('--pile', pile + 'px');
+  w.style.height = (passes.length > 1 ? pile + edge : p.offsetHeight + 120) + 'px';
+  w.classList.add('open'); p.classList.add('sel');
+  $('.pass-hit', p).setAttribute('aria-expanded', 'true'); $('.pass-open', p).tabIndex = 0;
+  const it = walletLayer.items[passes.indexOf(p)];
+  more.innerHTML = it.more || '<div class="wm-empty">点卡片上的「查看详情」看完整的记录。</div>';
+  more.style.top = (p.offsetHeight + 16) + 'px'; more.style.maxHeight = Math.max(80, pile - p.offsetHeight - 28) + 'px';
+  more.classList.remove('on'); void more.offsetWidth; more.classList.add('on');
+  sc.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function walletClick(e) {
+  const L = walletLayer?.L; if (!L) return;
+  if (L._noclick) { L._noclick = false; return; }
+  if (e.target.closest('[data-wclose]')) return closeWallet();
+  if (e.target.closest('.pass-open')) return closeWallet(true); // let the click reach the global handler that opens the record
+  const hit = e.target.closest('.pass-hit'); if (hit) return selectPass(hit.closest('.pass'));
+  if (!e.target.closest('.wl-more, .wl-head') && $('.wallet.open', L)) selectPass(null);
+}
+function walletDragStart(e) {
+  const p = e.target.closest('.wallet-layer .pass.sel'); if (!p || e.target.closest('.pass-open')) return;
+  const L = walletLayer.L, y0 = e.clientY; let dy = 0;
+  p.setPointerCapture?.(e.pointerId); p.classList.add('dragging');
+  const move = ev => { dy = Math.max(0, ev.clientY - y0); p.style.transform = `translateY(${dy * .85}px) rotate(${dy * .02}deg)`; };
+  const up = () => {
+    p.removeEventListener('pointermove', move); p.removeEventListener('pointerup', up); p.removeEventListener('pointercancel', up);
+    p.classList.remove('dragging'); p.style.transform = '';
+    if (dy > 6) L._noclick = true;
+    if (dy > 70) selectPass(null);
+  };
+  p.addEventListener('pointermove', move); p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
+}
+document.addEventListener('keydown', e => {
+  if (!walletLayer || e.key !== 'Escape') return;
+  e.stopPropagation();
+  if ($('.wallet.open', walletLayer.L)) selectPass(null); else closeWallet();
+}, true);
+window.addEventListener('hashchange', () => closeWallet(true));
+function mealMore(m) {
+  const rows = [];
+  if (m.dishes) rows.push(`<div class="wm-row"><b>吃了</b><span>${esc(m.dishes)}</span></div>`);
+  ['lu', 'dan'].forEach(w => { const s = m[w]?.short || m[w]?.long; if (s) rows.push(`<div class="wm-say">${avatar(w, 30)}<div class="wm-bub">${esc(s)}</div></div>`); });
+  if (m.note) rows.push(`<div class="wm-note">${esc(m.note)}</div>`);
+  return rows.join('');
+}
+function tripMore(t) {
+  const places = t.places || [], rows = [];
+  if (t.summary) rows.push(`<div class="wm-note">${esc(t.summary)}</div>`);
+  if (places.length) rows.push(`<ol class="wm-places">${places.map(p => `<li><span>${esc(p.name || '')}</span>${p.loc?.city || p.loc?.country ? `<small>${esc(p.loc.city || p.loc.country)}</small>` : ''}</li>`).join('')}</ol>`);
+  return rows.join('');
+}
+function applyLook() { document.documentElement.dataset.style = 'tea'; }
+function viewSeg(id, cur) {
+  return `<div class="tabs view-seg" id="${id}" role="group" aria-label="显示方式"><button type="button" data-v="cards" aria-pressed="${cur !== 'wallet'}">网格</button><button type="button" data-v="wallet" aria-pressed="${cur === 'wallet'}">钱包</button></div>`;
 }
 
 /* ---------- global actions ---------- */
